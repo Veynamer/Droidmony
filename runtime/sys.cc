@@ -101,7 +101,7 @@ static i64 go(u64*x);
 // .bss do not); there the kernel stops looking. It lies between RT_BASE and RT_END, where the filter lets calls through.
 alignas(16384) static u32 lone[4096]; static bool lone_ok;
 void lone_page(){ lone[0]=0xd2801d28; lone[1]=0xd4000001; lone[2]=0xd65f03c0; asm volatile("dc cvau,%0; dsb ish; ic ivau,%0; dsb ish; isb"::"r"(lone):"memory"); lone_ok=!sc(N_mprotect,(u64)lone,sizeof lone,5); if(!lone_ok)say("msh: no page of its own for madvise\n"); }  // mov x8,#233; svc #0; ret
-static i64 advise(u64 at,u64 n,u64 what){ if(lone_ok)return ((i64(*)(u64,u64,u64))lone)(at,n,what); return what==4||what==24?-EINVAL:sc(233,at,n,what); }
+i64 advise(u64 at,u64 n,u64 what){ if(lone_ok)return ((i64(*)(u64,u64,u64))lone)(at,n,what); return what==4||what==24?-EINVAL:sc(233,at,n,what); }
 static bool from_cwd(u64*x,i64&r){ long nr=x[8]; int i; if(!ns||!ns->rl)return false; switch(nr){ case 43: case 45: case 49: i=0; break; case 33: case 34: case 35: case 48: case 53: case 56: case 78: case 79: case 88: case 291: case 437: case 439: i=1; if((int)x[0]!=-100)return false; break; default: return false; }
   const char*g=(const char*)x[i]; if(!g||!g[0]||g[0]=='/')return false; char c[1100]; i64 n=sc(17,(u64)c,500); if(n<=1||c[0]!='/')return false; n=back(c,n-1); int l=strlen(g); if(n+l+2>(i64)sizeof c||l>500)return false; if(c[n-1]!='/')c[n++]='/'; memcpy(c+n,g,l+1); u64 y[9]; for(int k=0;k<9;k++)y[k]=x[k]; y[i]=(u64)c; r=go(y); return true; }
 static bool profile_path(const char*g){ return pre(g,"/data/service/el1/public/profiles")&&(!g[33]||g[33]=='/'); }

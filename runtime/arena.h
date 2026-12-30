@@ -30,7 +30,7 @@ enum{ MAXPROC=1024 }; constexpr u64 BUFSZ=4ul<<20;
 #include "mnt.h"
 struct Arena{ u64 magic; Lock l; u32 ready; Node*mgr[3]; u32 mgruid[3];
   Slab<Thread> sth; Slab<Node> snode; Slab<Ref> sref; Slab<Txn> stxn; Slab<Buf> sbuf; Slab<Death> sdeath; Slab<Perm> sperm;
-  Node*nh[8192]; Ref*rh[16384]; Ref*rn[16384]; Perm*perm[1024]; Exec exec[4096]; u32 boot_pid,init_pid; Task task[8192]; u8 qos[65536]; i8 was[65536]; Net net; u32 gm_l; GMounts gm; Proc proc[MAXPROC]; };
+  Node*nh[8192]; Ref*rh[16384]; Ref*rn[16384]; Perm*perm[1024]; Exec exec[4096]; u32 boot_pid,init_pid; Task task[8192]; u8 qos[65536]; i8 was[65536]; Net net; u32 gm_l; GMounts gm; Proc proc[MAXPROC]; u32 idle_advice,idle_reported; };
 #define A ((Arena*)ARENA)
 constexpr u64 OFF_TH=16ul<<20,OFF_NODE=64ul<<20,OFF_REF=128ul<<20,OFF_TXN=256ul<<20,OFF_BUF=320ul<<20,OFF_DEATH=384ul<<20,OFF_PERM=448ul<<20,OFF_DATA=512ul<<20,ARENA_SIZE=OFF_DATA+MAXPROC*BUFSZ;
 static_assert(sizeof(Arena)<OFF_TH);
@@ -39,5 +39,6 @@ template<class T> constexpr u64 slab_off();
 SL(Thread,sth,OFF_TH) SL(Node,snode,OFF_NODE) SL(Ref,sref,OFF_REF) SL(Txn,stxn,OFF_TXN) SL(Buf,sbuf,OFF_BUF) SL(Death,sdeath,OFF_DEATH) SL(Perm,sperm,OFF_PERM)
 template<class T> T*anew(){ auto&s=slab_of((T*)0); T*t=s.free; if(t)s.free=*(T**)t; else t=(T*)(ARENA+slab_off<T>())+s.top++; memset((void*)t,0,sizeof(T)); return t; }   // under the lock
 template<class T> void adel(T*t){ auto&s=slab_of((T*)0); *(T**)t=s.free; s.free=t; }
+void idle_setup(); extern bool idle_service; i64 idle_wait(u32*,u32); i64 advise(u64,u64,u64);
 void arena_attach(); void task_note(); Task*task_find(u32 pid); void ctx_pending(); bool arena_have(); u32 mypid(); extern int arena_fd_();
 bool binder_ioctl(u64 fd,u32 cmd,u64 arg,i64&r); i64 binder_mmap(u64*x,bool&mine); i64 binder_open(int ctx,int fl); void binder_died(u32 pid); void binder_show(); bool arena_look();
