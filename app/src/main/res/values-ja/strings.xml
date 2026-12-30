@@ -19,13 +19,14 @@
     <string name="needs_12_or_newer">%1$s（必要: 12以上）</string>
     <string name="kernel">カーネル</string>
     <string name="needs_4_19_or_newer">%1$s（必要: 4.19以上）</string>
-    <string name="needs_6_gb_or_more">%1$s（必要: 6 GB以上）</string>
+    <string name="needs_4_gb_or_more">%1$s（必要: 4 GB以上）</string>
     <string name="free_space">空き容量</string>
     <string name="needs">%1$s（必要: %2$s以上）</string>
     <string name="only_adreno_and_mali_are_supported">HarmonyOSの画面を表示できるのは、Adreno（Snapdragon）と、Mali-G310・G610・G710以降のMali・ImmortalisのGPUだけです。</string>
     <string name="linux_4_19_or_newer">カーネル4.19以上が必要です。</string>
     <string name="not_enough_memory">メモリが足りません</string>
-    <string name="memory_too_low">6 GB以上のメモリが必要です。それ未満の端末では、HarmonyOSの起動中にAndroidがDroidmonyを終了してしまいます。</string>
+    <string name="memory_too_low">このビルドには4 GB以上のメモリが必要です。</string>
+    <string name="memory_experimental">メモリ4 GBでのHarmonyOSの動作は試験的なものです。起動中や高負荷時にAndroidがDroidmonyを終了することがあります。8 GB以上をおすすめします。</string>
     <string name="memory_tight">6 GBのメモリではHarmonyOSの動作に余裕が少なく、負荷が高いとAndroidに終了されることがあります。8 GB以上をおすすめします。</string>
     <string name="creating_a_container_takes_make">コンテナの作成には%1$sの空きが必要です。先に空きを増やしてください。</string>
     <string name="lift_the_battery_limit">電池の制限を外す</string>

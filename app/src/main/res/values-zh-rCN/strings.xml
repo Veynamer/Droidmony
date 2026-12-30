@@ -19,13 +19,14 @@
     <string name="needs_12_or_newer">%1$s（需要：12或更高版本）</string>
     <string name="kernel">内核</string>
     <string name="needs_4_19_or_newer">%1$s（需要：4.19或更高版本）</string>
-    <string name="needs_6_gb_or_more">%1$s（需要：6 GB或更高）</string>
+    <string name="needs_4_gb_or_more">%1$s（需要：4 GB或更高）</string>
     <string name="free_space">可用空间</string>
     <string name="needs">%1$s（需要：至少%2$s）</string>
     <string name="only_adreno_and_mali_are_supported">只有Adreno（Snapdragon）以及Mali-G310、G610、G710及更新的Mali、Immortalis GPU才能显示HarmonyOS的画面。</string>
     <string name="linux_4_19_or_newer">需要4.19或更高版本的内核。</string>
     <string name="not_enough_memory">内存不足</string>
-    <string name="memory_too_low">至少需要6 GB内存。内存低于此容量的设备在启动HarmonyOS时会被Android强制结束。</string>
+    <string name="memory_too_low">此版本至少需要4 GB内存。</string>
+    <string name="memory_experimental">在4 GB内存的设备上运行HarmonyOS仍处于试验阶段。启动时或负载较高时，Android可能会关闭Droidmony。建议使用8 GB或更多内存。</string>
     <string name="memory_tight">6 GB内存运行HarmonyOS较吃紧，负载较高时可能会被Android结束。建议使用8 GB或更高。</string>
     <string name="creating_a_container_takes_make">创建容器需要%1$s可用空间。请先释放空间。</string>
     <string name="lift_the_battery_limit">解除电池限制</string>

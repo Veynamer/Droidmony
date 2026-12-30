@@ -38,7 +38,7 @@ object Meter {
 
     fun size(bytes: Long): String { if (bytes < 1024) return "$bytes B"; var v = bytes / 1024.0; for (u in listOf("KB", "MB", "GB")) { if (v < 1000 || u == "GB") { val t = (v * 10).toLong(); return if (v >= 100 || t % 10 == 0L) "${v.toLong()} $u" else "${t / 10}.${t % 10} $u" }; v /= 1024 }; return "" }
 
-    const val MIN_RAM_GB = 6
+    const val MIN_RAM_GB = 4
     const val GOOD_RAM_GB = 8
     private val RAM_TIERS = intArrayOf(2, 3, 4, 6, 8, 10, 12, 16, 18, 20, 24)
     /** Advertised RAM size in GB from Android's totalMem, rounding up past kernel and hardware carveouts. 0 when unknown. */
@@ -47,6 +47,7 @@ object Meter {
         for (gb in RAM_TIERS) if (totalBytes <= (gb.toLong() shl 30)) return gb
         return 32
     }
-    /** Whether a phone with `totalBytes` of RAM meets the minimum to run HarmonyOS (6 GB; unknown is allowed). */
-    fun ramSupported(totalBytes: Long): Boolean = soldRamGb(totalBytes).let { it == 0 || it >= MIN_RAM_GB }
+    /** This experimental build also allows 4 GB phones. Unknown RAM stays allowed. */
+    fun ramGbSupported(gb: Int): Boolean = gb == 0 || gb >= MIN_RAM_GB
+    fun ramSupported(totalBytes: Long): Boolean = ramGbSupported(soldRamGb(totalBytes))
 }

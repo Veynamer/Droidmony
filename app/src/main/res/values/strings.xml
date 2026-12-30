@@ -23,14 +23,15 @@
     <!-- %1$s: version of the kernel -->
     <string name="needs_4_19_or_newer">%1$s · needs 4.19 or newer</string>
     <!-- %1$s: amount of memory, like 8 GB -->
-    <string name="needs_6_gb_or_more">%1$s · needs 6 GB or more</string>
+    <string name="needs_4_gb_or_more">%1$s · needs 4 GB or more</string>
     <string name="free_space">Free space</string>
     <!-- %1$s: free space, like 20 GB; %2$s: space that is needed -->
     <string name="needs">%1$s · needs %2$s</string>
     <string name="only_adreno_and_mali_are_supported">HarmonyOS can only draw its screen on Adreno (Snapdragon) and newer Mali or Immortalis GPUs, from Mali-G310, G610 and G710 on.</string>
     <string name="linux_4_19_or_newer">Linux 4.19 or newer is needed.</string>
     <string name="not_enough_memory">Not enough memory</string>
-    <string name="memory_too_low">At least 6 GB of RAM is needed. On phones with less memory, Android closes Droidmony while HarmonyOS is starting.</string>
+    <string name="memory_too_low">This build requires at least 4 GB of RAM.</string>
+    <string name="memory_experimental">Running HarmonyOS with 4 GB of RAM is experimental. Android may close Droidmony during startup or under load. 8 GB or more is recommended.</string>
     <string name="memory_tight">6 GB of RAM is tight for HarmonyOS, and Android may close it under load. 8 GB or more is recommended.</string>
     <!-- %1$s: a size, like 7 GB -->
     <string name="creating_a_container_takes_make">Creating a container takes %1$s. Make some space first.</string>

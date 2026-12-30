@@ -79,8 +79,7 @@ import kotlinx.coroutines.*
     val streamWouldFit = way == "net" && keepZip && cachedHit == null && baseRoom != null && l.free > baseRoom.first && (room != null && l.free <= room.first)
 
     val ramGb = remember { Limits.memoryGb(c) }
-    val ramOk = ramGb == 0 || ramGb >= Meter.MIN_RAM_GB
-    val ramGood = ramGb == 0 || ramGb >= Meter.GOOD_RAM_GB
+    val ramOk = Meter.ramGbSupported(ramGb)
     val enough = room == null || l.free == 0L || l.free > room.first
     val ready = ramOk && enough && when (way) { "net" -> net != null || NetSource.good(url); "file" -> file != null; else -> source != null && !(data && l.on(src)) }
     fun go() {
@@ -152,14 +151,20 @@ import kotlinx.coroutines.*
                     if (way == "share") info(R.drawable.ic_content_copy, l.t(R.string.copied), if (data) l.t(R.string.with_apps_and_data) else l.t(R.string.system_only))
                 }
                 if (room != null) Room(room, l.free, enough)
-                if (!ramOk) Notice(R.drawable.ic_error, t(R.string.memory_too_low), true)
-                else if (!ramGood) Notice(R.drawable.ic_warning, t(R.string.memory_tight), false)
+                MemoryNotice(ramGb)
                 if (streamWouldFit) FilledTonalButton({ keepZip = false }, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth()) { Text(t(R.string.switch_to_stream_install, Meter.size(extraZipPeak))) }
             }
         }
     }
 }
 private fun hint0(p: Pack) = p.offer?.name ?: p.model.substringBefore(';').ifEmpty { "HarmonyOS" }
+@Composable fun MemoryNotice(gb: Int) {
+    when {
+        !Meter.ramGbSupported(gb) -> Notice(R.drawable.ic_error, t(R.string.memory_too_low), true)
+        gb == 4 -> Notice(R.drawable.ic_warning, t(R.string.memory_experimental))
+        gb in 1 until Meter.GOOD_RAM_GB -> Notice(R.drawable.ic_warning, t(R.string.memory_tight))
+    }
+}
 @Composable fun Notice(icon: Int, text: String, bad: Boolean = false) = Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.large, if (bad) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer) { Row(Modifier.padding(16.dp, 12.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Sign(icon); Text(text, style = MaterialTheme.typography.bodyMedium) } }
 
 @Composable private fun OfferCard(o: Offer, on: Boolean, modifier: Modifier, pick: () -> Unit) { val m = MaterialTheme.motionScheme; val s = MaterialTheme.colorScheme

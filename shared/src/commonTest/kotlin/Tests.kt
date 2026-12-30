@@ -141,8 +141,10 @@ class Tests {
     @Test fun memory() {
         assertEquals(0, Meter.soldRamGb(0L)); assertEquals(0, Meter.soldRamGb(-1L)); assertTrue(Meter.ramSupported(0L))
         assertEquals(2, Meter.soldRamGb(1_900_000_000L)); assertFalse(Meter.ramSupported(1_900_000_000L))
-        assertEquals(4, Meter.soldRamGb(3_700_000_000L)); assertFalse(Meter.ramSupported(3_700_000_000L))
-        assertEquals(4, Meter.soldRamGb(4L shl 30)); assertFalse(Meter.ramSupported(4L shl 30))
+        assertFalse(Meter.ramSupported(3L shl 30))
+        assertTrue(Meter.ramSupported(3_705_396L shl 10)) // X6816D, after kernel reservations
+        assertEquals(4, Meter.soldRamGb(3_700_000_000L)); assertTrue(Meter.ramSupported(3_700_000_000L))
+        assertEquals(4, Meter.soldRamGb(4L shl 30)); assertTrue(Meter.ramSupported(4L shl 30))
         assertEquals(6, Meter.soldRamGb(5_600_000_000L)); assertTrue(Meter.ramSupported(5_600_000_000L))
         assertEquals(8, Meter.soldRamGb(7_500_000_000L)); assertTrue(Meter.ramSupported(7_500_000_000L))
         assertEquals(12, Meter.soldRamGb(11_500_000_000L)); assertEquals(32, Meter.soldRamGb(30_000_000_000L))

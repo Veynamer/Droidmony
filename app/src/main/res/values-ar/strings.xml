@@ -23,14 +23,15 @@
     <!-- %1$s: version of the kernel -->
     <string name="needs_4_19_or_newer">%1$s · يتطلب 4.19 أو أحدث</string>
     <!-- %1$s: amount of memory, like 8 GB -->
-    <string name="needs_6_gb_or_more">%1$s · يتطلب 6 GB أو أكثر</string>
+    <string name="needs_4_gb_or_more">%1$s · يتطلب 4 GB أو أكثر</string>
     <string name="free_space">المساحة المتاحة</string>
     <!-- %1$s: free space, like 20 GB; %2$s: space that is needed -->
     <string name="needs">%1$s · المطلوب %2$s</string>
     <string name="only_adreno_and_mali_are_supported">لا يستطيع HarmonyOS رسم شاشته إلا على معالجات الرسوميات Adreno (Snapdragon) ومعالجات Mali أو Immortalis الأحدث، بدءًا من Mali-G310 وG610 وG710.</string>
     <string name="linux_4_19_or_newer">مطلوب Linux 4.19 أو أحدث.</string>
     <string name="not_enough_memory">الذاكرة غير كافية</string>
-    <string name="memory_too_low">يلزم توفر 6 GB من الذاكرة على الأقل. في الأجهزة ذات الذاكرة الأقل، يغلق Android تطبيق Droidmony أثناء تشغيل HarmonyOS.</string>
+    <string name="memory_too_low">يتطلب هذا الإصدار ذاكرة بسعة 4 GB على الأقل.</string>
+    <string name="memory_experimental">تشغيل HarmonyOS بذاكرة سعتها 4 GB تجريبي. قد يغلق Android تطبيق Droidmony أثناء بدء التشغيل أو عند زيادة الحمل. يُنصح بذاكرة سعتها 8 GB أو أكثر.</string>
     <string name="memory_tight">ذاكرة 6 GB محدودة لتشغيل HarmonyOS، وقد يغلقه Android عند الضغط. يُنصح بـ 8 GB أو أكثر.</string>
     <!-- %1$s: a size, like 7 GB -->
     <string name="creating_a_container_takes_make">إنشاء الحاوية يتطلب %1$s. وفّر بعض المساحة أولًا.</string>
